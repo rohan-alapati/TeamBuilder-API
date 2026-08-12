@@ -1,0 +1,47 @@
+<div class="member" id="coverage" hx-swap-oob="true">
+  <h3>Rating: {{ rating.overall_score }}/100</h3>
+  <p>
+    <span class="tag">Coverage: {{ rating.coverage_score }}/100</span>
+    <span class="tag">Diversity: {{ rating.diversity_score }}/100</span>
+  </p>
+  <p>
+    {% for label, count in rating.archetype_counts.items() %}
+    <span class="tag">{{ label }}: {{ count }}</span>
+    {% endfor %}
+  </p>
+  {% if rating.notes %}
+  <ul>
+    {% for note in rating.notes %}
+    <li>{{ note }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <h4>Defensive weaknesses</h4>
+  {% if coverage.defensive_weaknesses %}
+  <p>
+    {% for gap_type, count in coverage.defensive_weaknesses.items() %}
+    <button class="tag"
+      hx-get="/ui/teams/{{ team_id }}/suggestions/defensive/{{ gap_type }}"
+      hx-target="#suggestions"
+      hx-swap="innerHTML"
+    >{{ gap_type }} ({{ count }})</button>
+    {% endfor %}
+  </p>
+  {% else %}<p>none</p>{% endif %}
+
+  <h4>Offensive gaps</h4>
+  {% if coverage.offensive_gaps %}
+  <p>
+    {% for gap_type in coverage.offensive_gaps %}
+    <button class="tag"
+      hx-get="/ui/teams/{{ team_id }}/suggestions/offensive/{{ gap_type }}"
+      hx-target="#suggestions"
+      hx-swap="innerHTML"
+    >{{ gap_type }}</button>
+    {% endfor %}
+  </p>
+  {% else %}<p>none</p>{% endif %}
+
+  <div id="suggestions"></div>
+</div>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}teambuilder{% endblock %}</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    a { color: #2563eb; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #ddd; }
+    .member { border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+    .member h3 { margin: 0 0 0.5rem 0; }
+    .tag { display: inline-block; background: #eef2ff; border-radius: 4px; padding: 0.1rem 0.5rem; margin: 0.1rem; font-size: 0.9em; }
+    button { cursor: pointer; }
+    details { margin: 0.5rem 0; }
+    details > summary { cursor: pointer; font-weight: 600; }
+    details form { margin: 0.5rem 0; }
+    details label { display: block; margin: 0.25rem 0; }
+  </style>
+</head>
+<body>
+  <p><a href="/ui/teams">&larr; All teams</a></p>
+  {% block content %}{% endblock %}
+</body>
+</html>

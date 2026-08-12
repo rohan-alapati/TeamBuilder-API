@@ -1,0 +1,66 @@
+<div class="member" id="member-{{ member.id }}">
+  <h3>Slot {{ member.slot }}: {{ member.pokemon.name }}{% if member.nickname %} ("{{ member.nickname }}"){% endif %}</h3>
+  <p>
+    Ability: <span class="tag">{{ member.ability.name if member.ability else "-" }}</span>
+    Nature: <span class="tag">{{ member.nature.value if member.nature else "-" }}</span>
+    Item: <span class="tag">{{ member.held_item or "-" }}</span>
+  </p>
+  <p>
+    Moves:
+    {% for mv in member.moves %}<span class="tag">{{ mv.move.name }}</span>{% else %}<span class="tag">none</span>{% endfor %}
+  </p>
+  {% set stat_defs = [
+    ("HP", member.pokemon.hp, "hp"),
+    ("Atk", member.pokemon.attack, "attack"),
+    ("Def", member.pokemon.defense, "defense"),
+    ("SpA", member.pokemon.special_attack, "special_attack"),
+    ("SpD", member.pokemon.special_defense, "special_defense"),
+    ("Spe", member.pokemon.speed, "speed"),
+  ] %}
+  {% set computed = [] %}
+  {% for label, base, key in stat_defs %}
+    {% set _ = computed.append((label, base, effective_stat(base, key, member.nature))) %}
+  {% endfor %}
+  {% set best = computed | map(attribute=2) | max %}
+  <p>
+    Stats:
+    {% for label, base, eff in computed %}
+    <span class="tag" style="{% if eff == best %}font-weight:bold;{% endif %}{% if eff > base %}color:#c0392b;{% elif eff < base %}color:#2563eb;{% endif %}"
+      {% if eff != base %}title="base {{ base }}, {{ 'boosted' if eff > base else 'lowered' }} by {{ member.nature.value }} nature"{% endif %}
+    >{{ label }}: {% if eff != base %}{{ base }}&rarr;{% endif %}{{ eff }}</span>
+    {% endfor %}
+  </p>
+
+  <details>
+    <summary>Edit</summary>
+    <div
+      id="edit-{{ member.id }}"
+      hx-get="/ui/teams/{{ member.team_id }}/members/{{ member.id }}/edit"
+      hx-trigger="toggle from:closest details"
+      hx-swap="innerHTML"
+    ></div>
+  </details>
+
+  <details>
+    <summary>View builds</summary>
+    <div
+      id="builds-{{ member.id }}"
+      hx-get="/ui/teams/{{ member.team_id }}/members/{{ member.id }}/builds"
+      hx-trigger="toggle from:closest details"
+      hx-swap="innerHTML"
+    ></div>
+  </details>
+
+  <button
+    hx-post="/ui/teams/{{ member.team_id }}/members/{{ member.id }}/moves/autofill"
+    hx-target="#member-{{ member.id }}"
+    hx-swap="outerHTML"
+  >Autofill moves</button>
+
+  <button
+    hx-delete="/ui/teams/{{ member.team_id }}/members/{{ member.id }}"
+    hx-target="#member-{{ member.id }}"
+    hx-swap="delete"
+    hx-confirm="Remove {{ member.pokemon.name }} from the team?"
+  >Remove</button>
+</div>

@@ -1,0 +1,17 @@
+<h4>Suggestions for {{ kind }} gap: {{ gap_type }}</h4>
+{% if suggestions %}
+<table>
+  <tr>
+    <th>pokemon</th>
+    {% if kind == "defensive" %}<th>multiplier</th>{% endif %}
+    <th>also fixes</th>
+  </tr>
+  {% for s in suggestions %}
+  <tr>
+    <td>{{ s.name }}</td>
+    {% if kind == "defensive" %}<td>{{ s.multiplier }}x</td>{% endif %}
+    <td>{{ s.bonus_gaps_covered }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No suggestions.</p>{% endif %}

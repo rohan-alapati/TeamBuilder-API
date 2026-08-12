@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Teams{% endblock %}
+{% block content %}
+  <h1>Teams</h1>
+  <table>
+    <tr><th>id</th><th>name</th><th>members</th></tr>
+    {% for team in teams %}
+    <tr>
+      <td>{{ team.id }}</td>
+      <td><a href="/ui/teams/{{ team.id }}">{{ team.name }}</a></td>
+      <td>{{ team.members|length }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h3>Create a team</h3>
+  <form method="post" action="/ui/teams">
+    <input type="text" name="name" placeholder="Team name" required>
+    <button type="submit">Create</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,47 @@
+<div style="border-top: 1px dashed #ccc; margin-top: 0.5rem; padding-top: 0.5rem;">
+  <form
+    hx-put="/ui/teams/{{ member.team_id }}/members/{{ member.id }}/moves"
+    hx-target="#member-{{ member.id }}"
+    hx-swap="outerHTML"
+  >
+    <label>Move:
+      <select name="move_id" required>
+        {% for mv in learnset %}
+        <option value="{{ mv.id }}">{{ mv.name }} ({{ mv.type.name }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Slot:
+      <select name="slot">
+        <option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option>
+      </select>
+    </label>
+    <button type="submit">Set move</button>
+  </form>
+
+  <form
+    hx-patch="/ui/teams/{{ member.team_id }}/members/{{ member.id }}"
+    hx-target="#member-{{ member.id }}"
+    hx-swap="outerHTML"
+  >
+    <label>Ability:
+      <select name="ability_id">
+        <option value="">-- unchanged --</option>
+        {% for a in abilities %}
+        <option value="{{ a.id }}">{{ a.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Nature:
+      <select name="nature">
+        <option value="">-- unchanged --</option>
+        {% for n in natures %}
+        <option value="{{ n.value }}">{{ n.value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Item: <input type="text" name="held_item" placeholder="unchanged if blank"></label>
+    <button type="submit">Update details</button>
+  </form>
+</div>

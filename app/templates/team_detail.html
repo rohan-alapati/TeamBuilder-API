@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ team.name }}{% endblock %}
+{% block content %}
+  <h1>{{ team.name }}
+    <button
+      hx-delete="/ui/teams/{{ team.id }}"
+      hx-confirm="Delete team '{{ team.name }}'? This removes all members and moves."
+    >Delete team</button>
+  </h1>
+
+  {% for member in team.members %}
+    {% include "_member.html" %}
+  {% endfor %}
+
+  <div class="member">
+    <h3>Add member</h3>
+    <form method="post" action="/ui/teams/{{ team.id }}/members">
+      <label>Pokemon:
+        <select name="pokemon_id" required>
+          {% for p in all_pokemon %}
+          <option value="{{ p.id }}">{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Slot:
+        <select name="slot">
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </label>
+      <label>Nickname: <input type="text" name="nickname"></label>
+      <button type="submit">Add</button>
+    </form>
+  </div>
+
+  <div id="coverage" hx-get="/ui/teams/{{ team.id }}/coverage" hx-trigger="load" hx-swap="outerHTML">
+    <p>Loading coverage...</p>
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% if sets %}
+<table>
+  <tr><th>tier</th><th>set</th><th>ability</th><th>nature</th><th>item</th><th>moves</th><th></th></tr>
+  {% for s in sets %}
+  <tr>
+    <td>{{ s.tier }}</td>
+    <td>{{ s.set_name }}</td>
+    <td>{{ s.ability or "-" }}</td>
+    <td>{{ s.nature.value if s.nature else "-" }}</td>
+    <td>{{ s.item or "-" }}</td>
+    <td>{% for mv in s.moves %}{{ mv.move.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+    <td>
+      <button
+        hx-post="/ui/teams/{{ team_id }}/members/{{ member_id }}/apply-set/{{ s.id }}"
+        hx-target="#member-{{ member_id }}"
+        hx-swap="outerHTML"
+      >Apply</button>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No builds available for this Pokemon.</p>
+{% endif %}
